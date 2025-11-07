@@ -10,10 +10,16 @@
 #include <stdlib.h>
 #include <string.h>
 #include "mac_policy.h"
+#ifdef APPLE
 #include <mach-o/nlist.h>
 #include <mach-o/dyld.h>
 #include <mach-o/fat.h>
 #include <mach/vm_types.h>
+#else
+#include <stddef.h>
+#include "MachO.h"
+typedef unsigned long vm_address_t;
+#endif
 #include <dlfcn.h>
 #include <sys/mman.h>
 

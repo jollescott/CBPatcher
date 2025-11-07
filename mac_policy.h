@@ -8,6 +8,10 @@
 
 /* (xnu/security/mac_policy.h) */
 
+#ifdef __linux__
+#include "stdint.h"
+#endif
+
 struct mac_policy_ops90 {
     uint32_t        mpo_audit_check_postselect;
     uint32_t        mpo_audit_check_preselect;
